@@ -1,13 +1,13 @@
 # LLM-FV SFT dataset transfer
 
-Temporary transfer repository for three 256k-context variants of the LLM-FV SFT datasets.
+Three LLM-FV SFT datasets with 3,000 trajectories each and a 256k context limit.
 
-| Archive | Variant | Trajectories |
+| Archive | Settings | Trajectories |
 |---|---|---:|
-| `rs-original-256k.tar` | Rejection sampling, original reasoning | 3,032 |
-| `rs-reviewed-256k.tar` | Rejection sampling, summarized and reviewed reasoning | 3,643 |
-| `no-rs-original-256k.tar` | No rejection sampling, original reasoning | 3,334 |
+| `rs-original-256k.tar` | Rejection sampling, original reasoning | 3,000 |
+| `rs-reviewed-256k.tar` | Rejection sampling, summarized and reviewed reasoning | 3,000 |
+| `no-rs-original-256k.tar` | No rejection sampling, original reasoning | 3,000 |
 
-Each archive contains `train.parquet`, `conversations.jsonl.zst`, and `manifest.json` in a directory named after the variant. The release also includes the SHA-256 checksums for all three archives.
+Each dataset was sampled independently and uniformly without replacement from its source. The sampling seed is recorded in its manifest. Each archive contains `train.parquet`, `conversations.jsonl.zst`, and `manifest.json`.
 
-[Download the datasets](https://github.com/3rdn4Li/llmfv-sft-transfer-20261208/releases/tag/data-20261208)
+[Download the datasets and SHA-256 checksums](https://github.com/3rdn4Li/llmfv-sft-transfer-20261208/releases/tag/data-20261208-3000)
