@@ -1,17 +1,17 @@
 # LLM-FV SFT dataset transfer
 
-[Download the 2,500-trajectory archives without documentation-generated tasks](https://github.com/3rdn4Li/llmfv-sft-transfer-20261208/releases/tag/data-20261218-2500-no-docs)
+[Download the three single-session SFT archives and checksums](https://github.com/3rdn4Li/llmfv-sft-transfer-20261208/releases/tag/data-20261218-2500-single-session)
 
-| Archive | Reasoning | Rejection sampling | Trajectories | Replaced | Unique training tasks | Parquet rows |
+| Archive | Reasoning | Rejection sampling | Trajectories | Parquet rows | Unique tasks | Full solves |
 |---|---|---|---:|---:|---:|---:|
-| `rs-original-256k.tar` | Original | Yes | 2,500 | 14 | 1,453 | 2,511 |
-| `rs-reviewed-256k.tar` | Summarized and reviewed | Yes | 2,500 | 24 | 1,463 | 2,518 |
-| `no-rs-original-256k.tar` | Original | No | 2,500 | 24 | 1,522 | 2,510 |
+| `rs-original-256k.tar` | Original | Yes | 2,500 | 2,500 | 1,451 | 2,500 |
+| `rs-reviewed-256k.tar` | Summarized and reviewed | Yes | 2,500 | 2,500 | 1,466 | 2,500 |
+| `no-rs-original-256k.tar` | Original | No | 2,500 | 2,500 | 1,524 | 2,301 |
 
-The training split comes from `llm-fv/llm-fv-formal-repos/data/tasks.jsonl` at Gitea tag `release-82b822c81603de51c23b1a2a23e1bc6280c2752d`. LeanCIL, SampCert and Lean-Yjs remain held out. Of the 2,567 training tasks in ProofGen and Code+ProofGen, 133 with an `instance.target_revision` beginning with `documented-proofgen-` are excluded. This leaves 2,434 eligible training tasks. The 583 evaluation tasks are unchanged. SpecGen is excluded.
+Each trajectory contains one Agent session and occupies one Parquet row. We excluded entire episodes that restarted the Agent or resumed a previous workspace, even if the exported trajectory contained just one segment. An uninterrupted session remains eligible when it reaches a time, request or output limit. Retrying an individual API request within a session does not count as restarting the Agent.
 
-Each variant keeps every eligible trajectory from the original 2,500-trajectory draw. Replacements were sampled uniformly without replacement from the remaining eligible trajectories in the same full 256K source variant. Across the three archives, 1,614 distinct tasks appear in at least one variant and 1,356 appear in all three.
+We replaced 12, 16 and 14 trajectories respectively, using uniform sampling without replacement from the unused eligible trajectories in the same source variant. All other conversations were preserved. Across the three variants, 1,613 tasks occur in at least one and 1,361 occur in all three.
 
-Each archive includes `conversations.jsonl.zst`, `train.parquet` and `manifest.json`. The manifest records the sampling seed, exclusion, replacement count, split release and index hash. Multiple Parquet segments can belong to one trajectory. Count distinct `sample_id` values to recover the trajectory count.
+The split comes from `llm-fv/llm-fv-formal-repos/data/tasks.jsonl` at Gitea tag `release-82b822c81603de51c23b1a2a23e1bc6280c2752d`. LeanCIL, SampCert and Lean-Yjs remain held out. Excluding the 133 documentation-generated training tasks leaves 2,434 eligible ProofGen and Code+ProofGen tasks. The 583 evaluation tasks are unchanged. SpecGen is excluded.
 
-The original 3,000-trajectory release uses a different split. Keep it separate from this evaluation.
+Each archive includes `conversations.jsonl.zst`, `train.parquet` and `manifest.json`. The manifest records the sampling seed, source dataset, session filter, replacement counts and split release. The earlier 3,000-trajectory release uses a different split.
