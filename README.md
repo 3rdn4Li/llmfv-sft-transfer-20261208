@@ -1,17 +1,17 @@
 # LLM-FV SFT dataset transfer
 
-[Download the three 2,500-trajectory archives and checksums](https://github.com/3rdn4Li/llmfv-sft-transfer-20261208/releases/tag/data-20261218-2500)
+[Download the 2,500-trajectory archives without documentation-generated tasks](https://github.com/3rdn4Li/llmfv-sft-transfer-20261208/releases/tag/data-20261218-2500-no-docs)
 
-| Archive | Reasoning | Rejection sampling | Trajectories | Unique training tasks | Parquet rows |
-|---|---|---|---:|---:|---:|
-| `rs-original-256k.tar` | Original | Yes | 2,500 | 1,462 | 2,511 |
-| `rs-reviewed-256k.tar` | Summarized and reviewed | Yes | 2,500 | 1,476 | 2,519 |
-| `no-rs-original-256k.tar` | Original | No | 2,500 | 1,543 | 2,510 |
+| Archive | Reasoning | Rejection sampling | Trajectories | Replaced | Unique training tasks | Parquet rows |
+|---|---|---|---:|---:|---:|---:|
+| `rs-original-256k.tar` | Original | Yes | 2,500 | 14 | 1,453 | 2,511 |
+| `rs-reviewed-256k.tar` | Summarized and reviewed | Yes | 2,500 | 24 | 1,463 | 2,518 |
+| `no-rs-original-256k.tar` | Original | No | 2,500 | 24 | 1,522 | 2,510 |
 
-SFT and RL share the `split` field in `llm-fv/llm-fv-formal-repos/data/tasks.jsonl` at Gitea tag `release-82b822c81603de51c23b1a2a23e1bc6280c2752d`. LeanCIL, SampCert and Lean-Yjs are reserved for evaluation. The index contains 2,567 train and 583 eval tasks across ProofGen and Code+ProofGen. SpecGen is excluded.
+The training split comes from `llm-fv/llm-fv-formal-repos/data/tasks.jsonl` at Gitea tag `release-82b822c81603de51c23b1a2a23e1bc6280c2752d`. LeanCIL, SampCert and Lean-Yjs remain held out. Of the 2,567 training tasks in ProofGen and Code+ProofGen, 133 with an `instance.target_revision` beginning with `documented-proofgen-` are excluded. This leaves 2,434 eligible training tasks. The 583 evaluation tasks are unchanged. SpecGen is excluded.
 
-Each variant was sampled independently from its full 256K source after matching each trajectory's `task_id` to the training split. Sampling was uniform without replacement at the trajectory level. All segments of a sampled trajectory stay together. The variants have equal trajectory counts and can cover different tasks.
+Each variant keeps every eligible trajectory from the original 2,500-trajectory draw. Replacements were sampled uniformly without replacement from the remaining eligible trajectories in the same full 256K source variant. Across the three archives, 1,614 distinct tasks appear in at least one variant and 1,356 appear in all three.
 
-Each archive includes `conversations.jsonl.zst`, `train.parquet` and `manifest.json`. The manifest records the sampling seed, split release and index hash. Individual trajectories retain their original collection revisions.
+Each archive includes `conversations.jsonl.zst`, `train.parquet` and `manifest.json`. The manifest records the sampling seed, exclusion, replacement count, split release and index hash. Multiple Parquet segments can belong to one trajectory. Count distinct `sample_id` values to recover the trajectory count.
 
-The older 3,000-trajectory release uses a different split. Keep it separate from this evaluation.
+The original 3,000-trajectory release uses a different split. Keep it separate from this evaluation.
